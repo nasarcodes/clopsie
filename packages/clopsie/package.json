@@ -1,0 +1,45 @@
+{
+  "name": "clopsie",
+  "version": "0.1.0",
+  "description": "Cross-platform setup CLI and bundled Agent Bridge MCP server for Clopsie.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "clopsie": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nasarcodes/clopsie.git",
+    "directory": "packages/clopsie"
+  },
+  "homepage": "https://github.com/nasarcodes/clopsie#readme",
+  "bugs": {
+    "url": "https://github.com/nasarcodes/clopsie/issues"
+  },
+  "keywords": [
+    "mcp",
+    "android",
+    "ai-agents",
+    "automation",
+    "phone-control",
+    "model-context-protocol"
+  ],
+  "scripts": {
+    "build": "bun build src/cli.ts --target=node --format=esm --outfile=dist/cli.js && bun build ../agent-bridge/src/mcp-server.ts --target=node --format=esm --outfile=dist/mcp-server.js && node scripts/prepare-dist.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@clopsie/link-core": "workspace:*",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

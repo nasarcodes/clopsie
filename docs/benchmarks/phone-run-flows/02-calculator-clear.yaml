@@ -1,0 +1,19 @@
+appId: com.darkempire78.opencalculator
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "AC"
+    timeout: 5000
+- assertNotVisible: "Can't divide by 0"
+- tapOn: "1"
+- tapOn: "÷"
+- tapOn: "0"
+- tapOn: "="
+- extendedWaitUntil:
+    visible: "Can't divide by 0"
+    timeout: 4000
+- tapOn: "AC"
+- extendedWaitUntil:
+    notVisible: "Can't divide by 0"
+    timeout: 4000
+- assertNotVisible: "Can't divide by 0"

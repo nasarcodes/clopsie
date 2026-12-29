@@ -1,0 +1,8 @@
+appId: app.grapheneos.camera
+---
+- assertNotVisible: "Capture"
+- launchApp
+- extendedWaitUntil:
+    visible: "Capture"
+    timeout: 8000
+- assertVisible: "Capture"
