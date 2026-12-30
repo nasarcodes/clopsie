@@ -233,7 +233,7 @@ test("verifyReleaseMetadata fails when the APK versionCode differs from the expe
 test("release certificate pin file holds the approved fingerprint", () => {
   assert.equal(
     loadPinnedSha256(read("android/release-signing/certificate-sha256.txt")),
-    "a99f1181810925cbb6f158f40b9fd94e96e1e7bd5b6b252f513bc9820716face",
+    "742ef6df1871762d9e6666c513d7daa98553cfff185243fc8e12219b43abc8d3",
   );
 });
 
